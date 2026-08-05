@@ -1,0 +1,26 @@
+{
+  "name": "ai-support-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config frontend/vite.config.ts",
+    "dev:api": "python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000",
+    "dev:all": "concurrently --kill-others --names WEB,API --prefix-colors cyan,magenta \"npm:dev\" \"npm:dev:api\"",
+    "build": "tsc -p frontend/tsconfig.json && vite build --config frontend/vite.config.ts",
+    "preview": "vite preview --config frontend/vite.config.ts"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "typescript": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "concurrently": "latest"
+  }
+}
